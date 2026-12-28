@@ -1,0 +1,11 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+{% include 'portal/_me_tabs.html' %}
+<div class="grid md:grid-cols-2 gap-5">
+  <section class="card"><h2 class="font-bold mb-2">آزمون‌های پیش رو</h2>{% for e in exams %}<div class="flex justify-between py-1 text-sm"><span>{{ e.title }} — {{ e.assignment.subject }}</span><span class="badge">{{ e.date|jdate }}</span></div>{% empty %}<p class="text-sm text-slate-500">آزمونی ثبت نشده.</p>{% endfor %}</section>
+  <section class="card"><h2 class="font-bold mb-2">تکالیف</h2>{% for h in homework %}<div class="flex justify-between py-1 text-sm"><span>{{ h.title }} — {{ h.assignment.subject }}</span><span class="badge">{{ h.due_date|jdate }}</span></div>{% empty %}<p class="text-sm text-slate-500">تکلیفی نیست.</p>{% endfor %}</section>
+  <section class="card md:col-span-2"><h2 class="font-bold mb-2">اطلاعیه‌ها</h2>{% for a in announcements %}<div class="py-2 border-b last:border-0 dark:border-slate-700 text-sm">{% if a.urgent %}<span class="badge bg-red-100 text-red-700">فوری</span> {% endif %}{% if a.pinned %}📌 {% endif %}<strong>{{ a.title }}</strong> <span class="text-xs text-slate-500">{{ a.created|jdate }}</span><p>{{ a.body }}</p></div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</section>
+  {% if notes %}<section class="card md:col-span-2"><h2 class="font-bold mb-2">یادداشت‌های اشتراک‌گذاری‌شده</h2>{% for n in notes %}<p class="text-sm py-1">{{ n.text }}</p>{% endfor %}</section>{% endif %}
+</div>
+{% endblock %}

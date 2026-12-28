@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block body %}
+<header class="bg-white/90 dark:bg-slate-800/90 backdrop-blur sticky top-0 z-30 border-b border-slate-100 dark:border-slate-700" x-data="{open:false}">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="{% url 'public:home' %}" class="font-bold text-brand-600 text-lg">{{ SCHOOL.name }}</a>
+    <nav class="hidden md:flex gap-5 text-sm" aria-label="منوی اصلی">
+      <a href="{% url 'public:home' %}">خانه</a><a href="{% url 'public:about' %}">دربارهٔ مدرسه</a>
+      <a href="{% url 'public:honors' %}">افتخارات</a><a href="{% url 'public:news' %}">اخبار</a>
+      <a href="{% url 'public:faq' %}">پرسش‌ها</a><a href="{% url 'public:downloads' %}">دانلودها</a><a href="{% url 'public:contact' %}">تماس</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="btn-ghost" aria-label="حالت تاریک/روشن">◐</button>
+      {% if user.is_authenticated %}<a class="btn" href="{% url 'portal:home' %}">پنل من</a>{% else %}<a class="btn" href="{% url 'accounts:login' %}">ورود</a>{% endif %}
+      <button class="md:hidden btn-ghost" @click="open=!open" aria-label="منو">☰</button>
+    </div>
+  </div>
+  <nav x-show="open" x-cloak class="md:hidden px-4 pb-3 grid gap-2 text-sm">
+    <a href="{% url 'public:about' %}">دربارهٔ مدرسه</a><a href="{% url 'public:honors' %}">افتخارات</a><a href="{% url 'public:news' %}">اخبار</a>
+    <a href="{% url 'public:faq' %}">پرسش‌ها</a><a href="{% url 'public:downloads' %}">دانلودها</a><a href="{% url 'public:contact' %}">تماس</a>
+  </nav>
+</header>
+<main id="main" class="max-w-6xl mx-auto px-4 py-6 fade-up">{% include 'components/messages.html' %}{% block content %}{% endblock %}</main>
+<footer class="mt-10 border-t border-slate-200 dark:border-slate-700 py-6 text-center text-sm text-slate-500">
+  {{ SCHOOL.name }} — {{ SCHOOL.address }} — {{ SCHOOL.phone }}
+</footer>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'portal/base_portal.html' %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">{{ title }}</h1>
+<form method="post" {% if multipart %}enctype="multipart/form-data"{% endif %} class="card max-w-xl">{% csrf_token %}
+  {% include 'components/form.html' %}<button class="btn">ثبت</button>
+</form>
+{% endblock %}

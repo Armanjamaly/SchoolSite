@@ -1,0 +1,12 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+<h1 class="text-xl font-bold mb-3">حضور و غیاب — {{ a }}</h1>
+<form method="get" class="flex gap-2 mb-4 items-end">
+  <label class="text-sm">تاریخ (شمسی)<input name="date" value="{{ day|jdate }}" dir="ltr" class="block rounded-xl border p-2 dark:bg-slate-800"></label>
+  <label class="text-sm">زنگ<input name="period" value="{{ period }}" dir="ltr" class="block w-20 rounded-xl border p-2 dark:bg-slate-800"></label><button class="btn-ghost">نمایش</button></form>
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="date" value="{{ day|jdate }}"><input type="hidden" name="period" value="{{ period }}">
+<table class="tbl"><thead><tr><th>دانش‌آموز</th>{% for k, v in statuses %}<th>{{ v }}</th>{% endfor %}</tr></thead><tbody>
+{% for s, cur in rows %}<tr><td>{{ s }}</td>{% for k, v in statuses %}<td><input type="radio" name="st_{{ s.pk }}" value="{{ k }}" {% if cur == k %}checked{% endif %} aria-label="{{ v }}"></td>{% endfor %}</tr>{% endfor %}</tbody></table>
+<div class="flex gap-2 mt-4"><button class="btn">ثبت</button><button name="mark_all" value="1" class="btn-ghost">همه حاضر</button></div></form>
+{% endblock %}

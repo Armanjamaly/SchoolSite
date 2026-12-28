@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}ورود — {{ SCHOOL.name }}{% endblock %}
+{% block body %}
+<main id="main" class="min-h-screen grid place-items-center p-4">
+  <form method="post" class="card w-full max-w-sm fade-up">{% csrf_token %}
+    <h1 class="text-xl font-bold text-brand-600 mb-1">ورود به پورتال</h1>
+    <p class="text-xs text-slate-500 mb-4">دانش‌آموز: کد دانش‌آموزی یا کد ملی — والد: شمارهٔ همراه یا نام کاربری</p>
+    {% if locked %}<p class="mb-3 rounded-lg bg-red-50 text-red-700 p-2 text-sm">تعداد تلاش‌های ناموفق زیاد بود. ۱۵ دقیقه بعد دوباره تلاش کنید.</p>{% endif %}
+    {% for e in form.non_field_errors %}<p class="mb-3 rounded-lg bg-red-50 text-red-700 p-2 text-sm">{{ e }}</p>{% endfor %}
+    <label class="block text-sm mb-1" for="id_username">نام کاربری</label>
+    <input id="id_username" name="username" autofocus dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-800 p-2 mb-3">
+    <label class="block text-sm mb-1" for="id_password">گذرواژه</label>
+    <input id="id_password" name="password" type="password" dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-800 p-2 mb-4">
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn w-full">ورود</button>
+    <a href="{% url 'public:home' %}" class="block text-center text-sm mt-3 text-slate-500">بازگشت به سایت</a>
+  </form>
+</main>
+{% endblock %}

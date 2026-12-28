@@ -1,0 +1,14 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+<h1 class="text-xl font-bold mb-1">{{ a.subject }} — {{ a.classroom }}</h1>
+<div class="flex flex-wrap gap-2 my-4">
+  <a class="btn" href="{% url 'portal:exam_new' a.pk %}">آزمون جدید</a><a class="btn" href="{% url 'portal:attendance' a.pk %}">حضور و غیاب</a>
+  <a class="btn-ghost" href="{% url 'portal:homework_new' a.pk %}">تکلیف جدید</a><a class="btn-ghost" href="{% url 'portal:resource_new' a.pk %}">منبع آموزشی</a><a class="btn-ghost" href="{% url 'portal:comments' a.pk %}">توضیحات کارنامه</a>
+</div>
+<div class="grid md:grid-cols-2 gap-5">
+<section class="card"><h2 class="font-bold mb-2">آزمون‌ها</h2>{% for e in exams %}<a href="{% url 'portal:exam_scores' e.pk %}" class="flex justify-between py-2 border-b last:border-0 dark:border-slate-700 text-sm"><span>{{ e.title }} <span class="badge">{{ e.atype.name }}</span></span><span>{{ e.date|jdate }} {% if e.published %}✅{% endif %}{% if e.is_locked %}🔒{% endif %}</span></a>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</section>
+<section class="card"><h2 class="font-bold mb-2">دانش‌آموزان</h2>
+<input name="q" value="{{ q }}" placeholder="جستجو نام یا کد…" class="w-full rounded-xl border p-2 mb-2 dark:bg-slate-800" hx-get="{% url 'portal:class' a.pk %}" hx-trigger="keyup changed delay:300ms" hx-target="#rows" aria-label="جستجو">
+<table class="tbl"><thead><tr><th>کد</th><th>نام</th></tr></thead><tbody id="rows">{% include 'portal/_students_rows.html' %}</tbody></table></section></div>
+{% endblock %}

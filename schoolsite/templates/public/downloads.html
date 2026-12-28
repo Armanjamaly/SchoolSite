@@ -1,0 +1,6 @@
+{% extends 'public/base_public.html' %}
+{% block title %}دانلودها — {{ SCHOOL.name }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">فرم‌ها و اسناد</h1>
+{% for f in files %}<a href="{{ f.file.url }}" class="card mb-2 block hover:shadow-md" download>📄 <strong>{{ f.title }}</strong><p class="text-sm text-slate-500">{{ f.description }}</p></a>{% empty %}<p>فایلی موجود نیست.</p>{% endfor %}
+{% endblock %}

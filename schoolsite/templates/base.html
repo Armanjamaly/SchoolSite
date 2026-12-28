@@ -1,0 +1,42 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SCHOOL.name }}{% endblock %}</title>
+  <meta name="description" content="{% block desc %}وب‌سایت و پورتال آموزشی {{ SCHOOL.name }}{% endblock %}">
+  <meta property="og:title" content="{% block ogtitle %}{{ SCHOOL.name }}{% endblock %}">
+  <meta property="og:description" content="{% block ogdesc %}وب‌سایت و پورتال آموزشی {{ SCHOOL.name }}{% endblock %}">
+  <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
+  <meta name="theme-color" content="#be3a7c">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="{% static 'icons/icon.svg' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <script>if(localStorage.theme==='dark'||(!('theme' in localStorage)&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>
+  <!-- توسعه: Tailwind از CDN. برای تولید، build با Tailwind CLI توصیه می‌شود (README). -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Vazirmatn','Tahoma','sans-serif']},colors:{brand:{50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',500:'#d9468f',600:'#be3a7c',700:'#9d2f66'}}}}}</script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .card{@apply rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 p-5}
+      .btn{@apply inline-block rounded-xl bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 text-sm font-medium transition}
+      .btn-ghost{@apply inline-block rounded-xl border border-brand-600 text-brand-600 dark:text-brand-200 hover:bg-brand-50 dark:hover:bg-slate-700 px-4 py-2 text-sm transition}
+      .tbl{@apply w-full text-sm} .tbl th{@apply text-right p-2 bg-slate-50 dark:bg-slate-700 font-medium} .tbl td{@apply p-2 border-b border-slate-100 dark:border-slate-700}
+      .badge{@apply inline-block rounded-full px-2 py-0.5 text-xs bg-brand-100 text-brand-700}
+    }
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .fade-up{animation:fadeUp .4s ease both}
+  </style>
+  <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="font-sans bg-rose-50/40 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2 focus:bg-white">پرش به محتوا</a>
+  {% block body %}{% endblock %}
+  <script>
+    function toggleTheme(){const d=document.documentElement.classList.toggle('dark');localStorage.theme=d?'dark':'light'}
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+  </script>
+</body>
+</html>

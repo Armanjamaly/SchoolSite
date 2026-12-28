@@ -1,0 +1,18 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+<h1 class="text-xl font-bold">{{ exam.title }} <span class="badge">{{ exam.atype.name }}</span></h1>
+<p class="text-sm text-slate-500 mb-3">{{ exam.assignment }} — {{ exam.date|jdate }} — {% if exam.published %}منتشر شده{% else %}منتشر نشده{% endif %}{% if exam.is_locked %} — 🔒 قفل{% endif %}</p>
+<div class="flex flex-wrap gap-2 mb-4 items-center">
+  <a class="btn-ghost" href="{% url 'portal:exam_export' exam.pk %}">خروجی Excel</a>
+  {% if not locked %}<form method="post" action="{% url 'portal:exam_import' exam.pk %}" enctype="multipart/form-data" class="flex gap-2 items-center">{% csrf_token %}<input type="file" name="file" accept=".xlsx" required class="text-sm"><button class="btn-ghost">ورود از Excel</button></form>{% endif %}
+  {% if user.role == 'principal' %}<form method="post" action="{% url 'portal:exam_lock' exam.pk %}">{% csrf_token %}<button class="btn-ghost">{% if exam.locked %}باز کردن قفل{% else %}قفل کردن{% endif %}</button></form>{% endif %}
+</div>
+<form method="post" class="card max-w-xl">{% csrf_token %}
+<table class="tbl"><thead><tr><th>کد</th><th>نام</th><th>نمره (۰ تا ۲۰)</th></tr></thead><tbody>
+{% for s, v in rows %}<tr><td>{{ s.student_code }}</td><td>{{ s }}</td><td><input name="s_{{ s.pk }}" value="{{ v|default_if_none:'' }}" dir="ltr" inputmode="decimal" {% if locked %}disabled{% endif %} class="w-24 rounded-lg border p-1 dark:bg-slate-800"></td></tr>{% endfor %}</tbody></table>
+{% if not locked %}<div class="flex gap-2 mt-4"><button name="action" value="save" class="btn">ذخیره</button>
+{% if exam.published %}<button name="action" value="unpublish" class="btn-ghost">لغو انتشار</button>{% else %}<button name="action" value="publish" class="btn-ghost">انتشار برای دانش‌آموزان</button>{% endif %}</div>
+{% else %}<p class="mt-3 text-sm text-amber-700">ثبت نمره قفل است؛ فقط مدیر می‌تواند ویرایش کند.</p>{% endif %}
+</form>
+{% endblock %}

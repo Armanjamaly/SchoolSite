@@ -1,0 +1,47 @@
+{% extends 'public/base_public.html' %}
+{% load persian cache %}
+{% block content %}
+{% cache 300 home_sections %}
+<section x-data="{i:0,n:{{ slides|length }}}" x-init="if(n>1)setInterval(()=>i=(i+1)%n,5000)" class="relative overflow-hidden rounded-3xl mb-8 bg-gradient-to-l from-brand-600 to-fuchsia-500 text-white min-h-[220px]">
+  {% for s in slides %}
+  <div x-show="i=={{ forloop.counter0 }}" x-transition.opacity class="p-8 md:p-14 flex flex-col justify-center min-h-[220px] {% if s.image %}bg-cover bg-center{% endif %}" {% if s.image %}style="background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('{{ s.image.url }}')"{% endif %}>
+    <h2 class="text-2xl md:text-4xl font-bold">{{ s.title }}</h2><p class="mt-2 opacity-90">{{ s.subtitle }}</p>
+  </div>
+  {% empty %}<div class="p-8 md:p-14"><h2 class="text-2xl md:text-4xl font-bold">{{ SCHOOL.name }}</h2></div>{% endfor %}
+</section>
+{% endcache %}
+<section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" aria-label="ورود به پنل‌ها">
+  <a class="card text-center hover:shadow-md transition" href="{% url 'accounts:login' %}">🎓 پنل دانش‌آموز</a>
+  <a class="card text-center hover:shadow-md transition" href="{% url 'accounts:login' %}">👪 پنل والدین</a>
+  <a class="card text-center hover:shadow-md transition" href="{% url 'accounts:login' %}">📚 پنل معلمان</a>
+  <a class="card text-center hover:shadow-md transition" href="{% url 'accounts:login' %}">🏫 پنل مدیریت</a>
+</section>
+{% cache 300 home_content %}
+{% if intro %}<section class="card mb-8"><h2 class="font-bold text-lg mb-2">{{ intro.title }}</h2><p class="leading-8">{{ intro.body|linebreaksbr }}</p></section>{% endif %}
+<div class="grid md:grid-cols-3 gap-6 mb-8">
+  <section class="card md:col-span-1"><h2 class="font-bold mb-3">اطلاعیه‌های مهم</h2>
+    {% for a in announcements %}<div class="py-2 border-b last:border-0 dark:border-slate-700 text-sm">{% if a.urgent %}<span class="badge bg-red-100 text-red-700">فوری</span> {% endif %}{% if a.pinned %}📌 {% endif %}<strong>{{ a.title }}</strong><p class="text-slate-500">{{ a.body|truncatechars:90 }}</p></div>{% empty %}<p class="text-sm text-slate-500">اطلاعیه‌ای نیست.</p>{% endfor %}
+  </section>
+  <section class="card md:col-span-2"><h2 class="font-bold mb-3">آخرین اخبار</h2>
+    <div class="grid sm:grid-cols-2 gap-3">{% for n in news %}<a href="{{ n.get_absolute_url }}" class="block rounded-xl border dark:border-slate-700 p-3 hover:bg-brand-50 dark:hover:bg-slate-700 transition">
+      {% if n.image %}<img src="{{ n.image.url }}" alt="" loading="lazy" class="rounded-lg mb-2 h-32 w-full object-cover">{% endif %}
+      <span class="badge">{{ n.get_category_display }}</span><h3 class="font-medium mt-1">{{ n.title }}</h3><p class="text-xs text-slate-500">{{ n.published_at|jdate }}</p></a>{% empty %}<p class="text-sm text-slate-500">خبری نیست.</p>{% endfor %}</div>
+    <a class="btn-ghost mt-3" href="{% url 'public:news' %}">همهٔ اخبار</a>
+  </section>
+</div>
+<section class="grid md:grid-cols-2 gap-6 mb-8">
+  <div class="card"><h2 class="font-bold mb-3">رویدادهای پیش رو</h2>
+    {% for e in events %}<div class="flex gap-3 py-1 text-sm"><span class="badge">{{ e.date|jdate }}</span>{{ e.title }}</div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</div>
+  <div class="card"><h2 class="font-bold mb-3">افتخارات و دانش‌آموزان برتر</h2>
+    {% for h in honors %}<div class="py-1 text-sm">🏅 <strong>{{ h.name }}</strong> — {{ h.title }} <span class="text-slate-500">({{ h.year|fa }})</span></div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}
+    <a class="btn-ghost mt-3" href="{% url 'public:honors' %}">همهٔ افتخارات</a></div>
+</section>
+{% if gallery %}<section class="mb-8"><h2 class="font-bold mb-3">گالری تصاویر</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-2">{% for g in gallery %}<img src="{{ g.image.url }}" alt="{{ g.title }}" loading="lazy" class="rounded-xl h-36 w-full object-cover hover:scale-105 transition">{% endfor %}</div></section>{% endif %}
+<section class="mb-8"><h2 class="font-bold mb-3">مدیریت و کادر</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-3">{% for s in staff %}<div class="card text-center">{% if s.photo %}<img src="{{ s.photo.url }}" alt="" class="rounded-full h-20 w-20 object-cover mx-auto mb-2">{% endif %}<strong>{{ s.name }}</strong><p class="text-xs text-slate-500">{{ s.role_title }}</p></div>{% endfor %}</div></section>
+{% endcache %}
+<section class="grid md:grid-cols-2 gap-6">
+  <div class="card"><h2 class="font-bold mb-2">تماس با ما</h2><p class="text-sm">{{ SCHOOL.address }}<br>{{ SCHOOL.phone|fa }} — {{ SCHOOL.email }}</p>
+    <iframe title="نقشهٔ مدرسه" src="{{ SCHOOL.map }}" class="w-full h-56 rounded-xl mt-3" loading="lazy"></iframe></div>
+  <form method="post" action="{% url 'public:contact' %}" class="card">{% csrf_token %}<h2 class="font-bold mb-2">ارسال پیام</h2>{% include 'components/form.html' %}<button class="btn">ارسال</button></form>
+</section>
+{% endblock %}

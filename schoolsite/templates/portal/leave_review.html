@@ -1,0 +1,9 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+<h1 class="text-xl font-bold mb-3">درخواست‌های مرخصی و توجیه غیبت</h1>
+{% for l in page %}<div class="card mb-3 text-sm"><strong>{{ l.student }}</strong> — {{ l.date_from|jdate }} تا {{ l.date_to|jdate }} <span class="badge">{{ l.get_status_display }}</span>
+<p class="my-1">{{ l.reason }}</p>{% if l.attachment %}<a class="text-brand-600" href="{% url 'portal:leave_file' l.pk %}">پیوست</a>{% endif %}
+{% if l.status == 'pending' %}<form method="post" class="flex gap-2 mt-2">{% csrf_token %}<input type="hidden" name="id" value="{{ l.pk }}"><input name="comment" placeholder="توضیح (اختیاری)" class="flex-1 rounded-lg border p-1 dark:bg-slate-800"><button name="decision" value="approved" class="btn">تأیید</button><button name="decision" value="rejected" class="btn-ghost">رد</button></form>{% endif %}</div>{% empty %}<p>درخواستی نیست.</p>{% endfor %}
+<div class="flex gap-2">{% if page.has_previous %}<a class="btn-ghost" href="?page={{ page.previous_page_number }}">قبلی</a>{% endif %}{% if page.has_next %}<a class="btn-ghost" href="?page={{ page.next_page_number }}">بعدی</a>{% endif %}</div>
+{% endblock %}

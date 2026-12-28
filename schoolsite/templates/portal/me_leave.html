@@ -1,0 +1,8 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+{% include 'portal/_me_tabs.html' %}
+<div class="grid md:grid-cols-2 gap-5">
+{% if form %}<form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}<h2 class="font-bold mb-2">ثبت درخواست مرخصی / توجیه غیبت</h2>{% include 'components/form.html' %}<button class="btn">ثبت</button></form>{% endif %}
+<section class="card"><h2 class="font-bold mb-2">درخواست‌ها</h2>{% for l in leaves %}<div class="py-2 border-b last:border-0 dark:border-slate-700 text-sm">{{ l.date_from|jdate }} تا {{ l.date_to|jdate }} — <span class="badge">{{ l.get_status_display }}</span><p>{{ l.reason }}</p>{% if l.review_comment %}<p class="text-slate-500">پاسخ: {{ l.review_comment }}</p>{% endif %}{% if l.attachment %}<a class="text-brand-600" href="{% url 'portal:leave_file' l.pk %}">پیوست</a>{% endif %}</div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</section></div>
+{% endblock %}

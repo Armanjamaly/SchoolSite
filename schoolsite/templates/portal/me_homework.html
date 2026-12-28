@@ -1,0 +1,10 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+{% include 'portal/_me_tabs.html' %}
+<div class="grid md:grid-cols-2 gap-5">
+<section class="card"><h2 class="font-bold mb-2">تکالیف</h2>{% for h in homework %}<div class="py-2 border-b last:border-0 dark:border-slate-700 text-sm"><strong>{{ h.title }}</strong> — {{ h.assignment.subject }}
+<span class="badge {% if h.due_date < today %}bg-slate-200 text-slate-600{% endif %}">{{ h.due_date|jdate }} {% if h.due_date < today %}(گذشته){% else %}(باز){% endif %}</span>
+<p>{{ h.description }}</p>{% if h.attachment %}<a class="text-brand-600" href="{{ h.attachment.url }}">پیوست</a>{% endif %}</div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</section>
+<section class="card"><h2 class="font-bold mb-2">منابع آموزشی</h2>{% for r in resources %}<div class="py-1 text-sm">{{ r.assignment.subject }}: {% if r.file %}<a class="text-brand-600" href="{{ r.file.url }}">{{ r.title }}</a>{% else %}<a class="text-brand-600" href="{{ r.link }}" rel="noopener">{{ r.title }}</a>{% endif %}</div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</section></div>
+{% endblock %}

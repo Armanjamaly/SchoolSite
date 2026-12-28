@@ -1,0 +1,21 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">داشبورد مدیر — {{ term }}</h1>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+  <div class="card"><p class="text-xs text-slate-500">دانش‌آموزان</p><p class="text-2xl font-bold">{{ students_n|fa }}</p></div>
+  <div class="card"><p class="text-xs text-slate-500">نرخ حضور ۳۰ روز اخیر</p><p class="text-2xl font-bold">{% if rate is not None %}{{ rate|fa }}٪{% else %}—{% endif %}</p></div>
+  <div class="card"><p class="text-xs text-slate-500">دانش‌آموزان در معرض خطر</p><p class="text-2xl font-bold text-red-600">{{ at_risk|length|fa }}</p></div>
+  <div class="card"><p class="text-xs text-slate-500">کلاس‌ها</p><p class="text-2xl font-bold">{{ classes|length|fa }}</p></div>
+</div>
+<div class="grid md:grid-cols-2 gap-5">
+<section class="card"><h2 class="font-bold mb-2">مقایسهٔ میانگین کلاس‌ها</h2><canvas id="cmp" height="180" role="img" aria-label="مقایسهٔ میانگین کلاس‌ها"></canvas></section>
+<section class="card"><h2 class="font-bold mb-2">دانش‌آموزان در معرض خطر (معدل زیر ۱۲ یا غیبت ≥ ۵)</h2>
+{% for r in at_risk %}<div class="flex justify-between text-sm py-1"><a class="text-brand-600" href="{% url 'portal:counselor_student' r.s.pk %}">{{ r.s }}</a><span>معدل {% if r.avg is not None %}{{ r.avg|fa }}{% else %}—{% endif %} / غیبت {{ r.absent|fa }}</span></div>{% empty %}<p class="text-sm text-slate-500">موردی نیست.</p>{% endfor %}</section>
+<section class="card md:col-span-2 overflow-x-auto"><h2 class="font-bold mb-2">پیشرفت ثبت نمرات معلمان</h2><table class="tbl"><thead><tr><th>معلم</th><th>درس / کلاس</th><th>آزمون‌ها</th><th>تکمیل نمرات</th><th></th></tr></thead><tbody>
+{% for p in progress %}<tr><td>{{ p.a.teacher }}</td><td>{{ p.a }}</td><td>{{ p.exams|fa }}</td><td><div class="h-2 w-32 rounded bg-slate-200"><div class="h-2 rounded bg-brand-600" style="width:{{ p.pct }}%"></div></div> {{ p.pct|fa }}٪</td><td><a class="text-brand-600" href="{% url 'portal:class' p.a.pk %}">باز کردن</a></td></tr>{% endfor %}</tbody></table></section>
+</div>
+{{ chart|json_script:'cmp-data' }}
+<script>const d=JSON.parse(document.getElementById('cmp-data').textContent);new Chart(document.getElementById('cmp'),{type:'bar',data:{labels:d.labels,datasets:[{label:'میانگین',data:d.data,backgroundColor:'#be3a7c'}]},options:{scales:{y:{min:0,max:20}}}});</script>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'portal/base_portal.html' %}
+{% block content %}
+{% include 'portal/_me_tabs.html' %}
+<form method="get" class="mb-4 flex gap-2 items-center"><input type="hidden" name="student" value="{{ student.pk }}">
+<select name="term" onchange="this.form.submit()" class="rounded-xl border p-2 dark:bg-slate-800" aria-label="نیم‌سال">{% for t in terms %}<option value="{{ t.pk }}" {% if t == term %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+<a class="btn" href="{% url 'portal:me_report_pdf' %}?student={{ student.pk }}&term={{ term.pk }}">دانلود PDF</a></form>
+<div class="card overflow-x-auto"><h2 class="font-bold mb-3">کارنامهٔ {{ term }}</h2>{% include 'portal/_report_body.html' %}</div>
+{% endblock %}

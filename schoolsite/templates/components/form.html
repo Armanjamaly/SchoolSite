@@ -1,0 +1,9 @@
+{% for e in form.non_field_errors %}<p class="mb-3 rounded-lg bg-red-50 text-red-700 p-2 text-sm">{{ e }}</p>{% endfor %}
+{% for field in form %}{% if field.is_hidden %}{{ field }}{% else %}
+<div class="mb-4">
+  <label class="block mb-1 text-sm font-medium" for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<p class="text-xs text-slate-500 mt-1">{{ field.help_text }}</p>{% endif %}
+  {% for e in field.errors %}<p class="text-sm text-red-600 mt-1">{{ e }}</p>{% endfor %}
+</div>{% endif %}
+{% endfor %}

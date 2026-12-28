@@ -1,0 +1,11 @@
+{% extends 'public/base_public.html' %}
+{% block title %}اخبار — {{ SCHOOL.name }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">آرشیو اخبار</h1>
+<form method="get" class="flex flex-wrap gap-2 mb-5" hx-get="{% url 'public:news' %}" hx-trigger="keyup changed delay:300ms from:#q, change from:#cat" hx-target="#news-results" hx-swap="outerHTML">
+  <input id="q" name="q" value="{{ q }}" placeholder="جستجو در اخبار…" class="rounded-xl border p-2 flex-1 dark:bg-slate-800" aria-label="جستجو">
+  <select id="cat" name="category" class="rounded-xl border p-2 dark:bg-slate-800" aria-label="دسته"><option value="">همهٔ دسته‌ها</option>{% for k, v in categories %}<option value="{{ k }}" {% if k == cat %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <button class="btn">جستجو</button>
+</form>
+{% include 'public/_news_items.html' %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+<h1 class="text-xl font-bold mb-3">دانش‌آموزان</h1>
+<form method="get" class="mb-3"><input name="q" value="{{ q }}" placeholder="جستجو…" class="rounded-xl border p-2 dark:bg-slate-800" aria-label="جستجو"> <button class="btn-ghost">جستجو</button></form>
+<div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>نام</th><th>معدل نیم‌سال</th><th>غیبت</th><th>تأخیر</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.s }}</td><td>{% if r.avg is not None %}{{ r.avg|fa }}{% else %}—{% endif %}</td><td>{{ r.absent|fa }}</td><td>{{ r.late|fa }}</td><td><a class="text-brand-600" href="{% url 'portal:counselor_student' r.s.pk %}">پرونده</a></td></tr>{% empty %}<tr><td colspan="5">—</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

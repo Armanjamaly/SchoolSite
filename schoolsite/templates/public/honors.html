@@ -1,0 +1,13 @@
+{% extends 'public/base_public.html' %}
+{% load persian %}
+{% block title %}افتخارات — {{ SCHOOL.name }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">افتخارات و دستاوردها</h1>
+<form method="get" class="flex flex-wrap gap-2 mb-5">
+  <select name="category" class="rounded-xl border p-2 dark:bg-slate-800" aria-label="دسته"><option value="">همهٔ دسته‌ها</option>{% for k, v in categories %}<option value="{{ k }}" {% if k == cat %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <select name="year" class="rounded-xl border p-2 dark:bg-slate-800" aria-label="سال"><option value="">همهٔ سال‌ها</option>{% for y in years %}<option value="{{ y }}" {% if y|stringformat:'s' == year %}selected{% endif %}>{{ y|fa }}</option>{% endfor %}</select>
+  <button class="btn">فیلتر</button>
+</form>
+<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">{% for h in honors %}<div class="card">{% if h.image %}<img src="{{ h.image.url }}" alt="" loading="lazy" class="rounded-xl h-40 w-full object-cover mb-2">{% endif %}
+<span class="badge">{{ h.get_category_display }}</span> <span class="text-xs text-slate-500">{{ h.year|fa }}</span><h3 class="font-bold mt-1">{{ h.name }}</h3><p class="text-sm">{{ h.title }}</p></div>{% empty %}<p>موردی یافت نشد.</p>{% endfor %}</div>
+{% endblock %}

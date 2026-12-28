@@ -1,0 +1,2 @@
+<div class="mb-4"><h1 class="text-xl font-bold">{{ student }} {% if classroom %}<span class="badge">{{ classroom }}</span>{% endif %}</h1>
+{% if user.role == 'principal' or user.role == 'counselor' %}<p class="text-xs text-slate-500">نمایش برای مدیر/مشاور — شامل نمرات منتشرنشده</p>{% endif %}</div>

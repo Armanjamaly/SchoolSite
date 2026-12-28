@@ -1,0 +1,13 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+{% include 'portal/_me_tabs.html' %}
+<form method="get" class="mb-4 flex gap-2"><input type="hidden" name="student" value="{{ student.pk }}">
+<select name="term" onchange="this.form.submit()" class="rounded-xl border p-2 dark:bg-slate-800" aria-label="نیم‌سال">{% for t in terms %}<option value="{{ t.pk }}" {% if t == term %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></form>
+<div class="card overflow-x-auto mb-5"><table class="tbl"><thead><tr><th>درس</th><th>آزمون</th><th>نوع</th><th>نمره</th></tr></thead><tbody>
+{% regroup scores by exam.assignment.subject as groups %}
+{% for g in groups %}{% for s in g.list %}<tr><td>{% if forloop.first %}<strong>{{ g.grouper }}</strong>{% endif %}</td><td>{{ s.exam.title }}</td><td>{{ s.exam.atype.name }}</td><td>{{ s.value|floatformat:2|fa }}</td></tr>{% endfor %}{% empty %}{% endfor %}
+{% if not scores %}<tr><td colspan="4" class="text-slate-500">نمره‌ای منتشر نشده است.</td></tr>{% endif %}</tbody></table></div>
+<div class="card"><h2 class="font-bold mb-2">میانگین دروس</h2>{% for r in report.rows %}<div class="flex justify-between py-1 text-sm"><span>{{ r.subject }}</span><strong>{% if r.average is not None %}{{ r.average|fa }}{% else %}—{% endif %}</strong></div>{% endfor %}
+<hr class="my-2 dark:border-slate-700"><div class="flex justify-between"><span>معدل نیم‌سال</span><strong>{% if report.average is not None %}{{ report.average|fa }}{% else %}—{% endif %}</strong></div></div>
+{% endblock %}

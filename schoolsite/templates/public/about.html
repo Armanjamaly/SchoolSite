@@ -1,0 +1,10 @@
+{% extends 'public/base_public.html' %}
+{% block title %}دربارهٔ مدرسه — {{ SCHOOL.name }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">دربارهٔ مدرسه</h1>
+{% for slug, s in sections.items %}<section class="card mb-4"><h2 class="font-bold text-brand-600 mb-2">{{ s.title }}</h2><p class="leading-8">{{ s.body|linebreaksbr }}</p></section>{% endfor %}
+<h2 class="font-bold mt-6 mb-3">تیم مدیریت</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">{% for s in management %}<div class="card text-center">{% if s.photo %}<img src="{{ s.photo.url }}" alt="" class="rounded-full h-20 w-20 object-cover mx-auto mb-2">{% endif %}<strong>{{ s.name }}</strong><p class="text-xs text-slate-500">{{ s.role_title }}</p><p class="text-xs mt-1">{{ s.bio }}</p></div>{% endfor %}</div>
+<h2 class="font-bold mt-6 mb-3">معلمان</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">{% for s in teachers %}<div class="card text-center"><strong>{{ s.name }}</strong><p class="text-xs text-slate-500">{{ s.role_title }}</p><p class="text-xs mt-1">{{ s.bio }}</p></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load persian %}
+{% block body %}
+<div class="min-h-screen md:flex" x-data="{open:false}">
+  <aside class="md:w-60 bg-white dark:bg-slate-800 border-l border-slate-100 dark:border-slate-700 md:min-h-screen p-4" aria-label="منوی پنل">
+    <div class="flex items-center justify-between mb-4">
+      <a href="{% url 'public:home' %}" class="font-bold text-brand-600">{{ SCHOOL.name }}</a>
+      <button class="md:hidden btn-ghost" @click="open=!open" aria-label="منو">☰</button>
+    </div>
+    <nav :class="{'hidden':!open}" class="md:grid grid gap-1 text-sm">
+      {% if user.role == 'student' or user.role == 'parent' %}
+        {% if user.role == 'parent' and children|length > 1 %}
+        <form method="get" class="mb-2"><select name="child" onchange="this.form.submit()" class="w-full rounded-lg border p-2 dark:bg-slate-700" aria-label="انتخاب فرزند">
+          {% for c in children %}<option value="{{ c.pk }}" {% if c.pk == child_id %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></form>
+        {% endif %}
+        <a href="{% url 'portal:me' %}">داشبورد</a><a href="{% url 'portal:me_schedule' %}">برنامه و آزمون‌ها</a><a href="{% url 'portal:me_grades' %}">نمرات</a>
+        <a href="{% url 'portal:me_attendance' %}">حضور و غیاب</a><a href="{% url 'portal:me_report' %}">کارنامه</a><a href="{% url 'portal:me_homework' %}">تکالیف و منابع</a><a href="{% url 'portal:me_leave' %}">مرخصی / توجیه غیبت</a>
+      {% elif user.role == 'teacher' %}
+        <a href="{% url 'portal:teacher' %}">داشبورد</a><a href="{% url 'portal:leave_review' %}">درخواست‌های مرخصی</a><a href="{% url 'portal:announce' %}">اطلاعیهٔ جدید</a>
+      {% elif user.role == 'counselor' %}
+        <a href="{% url 'portal:counselor' %}">دانش‌آموزان من</a>
+      {% elif user.role == 'principal' %}
+        <a href="{% url 'portal:principal' %}">داشبورد مدیر</a><a href="{% url 'portal:audit' %}">لاگ ممیزی</a><a href="{% url 'portal:counselor' %}">دانش‌آموزان</a>
+        <a href="{% url 'portal:leave_review' %}">مرخصی‌ها</a><a href="{% url 'portal:announce' %}">اطلاعیه</a><a href="{% url 'accounts:import_users' %}">ایمپورت کاربران</a>
+        <a href="{% url 'portal:export_grades' %}">خروجی Excel نمرات</a><a href="/admin/">مدیریت محتوا (ادمین)</a>
+      {% endif %}
+      <hr class="my-2 dark:border-slate-700">
+      <a href="{% url 'accounts:password_change' %}">تغییر گذرواژه</a>
+      <button onclick="toggleTheme()" class="text-right">حالت تاریک/روشن</button>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="text-right text-red-600">خروج ({{ user.get_full_name }})</button></form>
+    </nav>
+  </aside>
+  <main id="main" class="flex-1 p-4 md:p-8 fade-up">{% include 'components/messages.html' %}{% block content %}{% endblock %}</main>
+</div>
+{% endblock %}

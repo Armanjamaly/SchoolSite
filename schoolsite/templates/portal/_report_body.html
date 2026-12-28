@@ -1,0 +1,7 @@
+{% load persian %}
+<table class="tbl"><thead><tr><th>درس</th><th>معلم</th><th>ضریب</th><th>نمره</th><th>وضعیت</th><th>توضیح معلم</th></tr></thead><tbody>
+{% for r in report.rows %}<tr><td>{{ r.subject }}</td><td>{{ r.teacher }}</td><td>{{ r.subject.units|fa }}</td><td>{% if r.average is not None %}{{ r.average|fa }}{% else %}—{% endif %}</td><td>{% if r.average is None %}—{% elif r.passed %}قبول{% else %}مردود{% endif %}</td><td>{{ r.comment }}</td></tr>{% endfor %}</tbody></table>
+<p style="margin-top:12px"><strong>معدل نیم‌سال:</strong> {% if report.average is not None %}{{ report.average|fa }}{% else %}—{% endif %}
+ — <strong>وضعیت:</strong> {% if report.average is None %}—{% elif report.passed %}قبول{% else %}مردود{% endif %}
+{% if rank %} — <strong>رتبه در کلاس:</strong> {{ rank.rank|fa }} از {{ rank.of|fa }}{% endif %}</p>
+{% if annual %}<p><strong>معدل سالانه:</strong> {% if annual.average is not None %}{{ annual.average|fa }}{% else %}—{% endif %} ({% for t, a in annual.terms %}{{ t.name }}: {% if a is not None %}{{ a|fa }}{% else %}—{% endif %}{% if not forloop.last %}، {% endif %}{% endfor %})</p>{% endif %}

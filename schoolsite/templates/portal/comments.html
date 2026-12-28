@@ -1,0 +1,5 @@
+{% extends 'portal/base_portal.html' %}
+{% block content %}
+<h1 class="text-xl font-bold mb-3">توضیحات کارنامه — {{ a }} ({{ term }})</h1>
+<form method="post" class="card">{% csrf_token %}<table class="tbl"><tbody>{% for s, c in rows %}<tr><td class="w-48">{{ s }}</td><td><input name="c_{{ s.pk }}" value="{{ c }}" maxlength="300" class="w-full rounded-lg border p-1 dark:bg-slate-800"></td></tr>{% endfor %}</tbody></table><button class="btn mt-4">ذخیره</button></form>
+{% endblock %}

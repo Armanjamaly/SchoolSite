@@ -1,0 +1,11 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+{% include 'portal/_me_tabs.html' %}
+<h2 class="font-bold mb-2">برنامهٔ هفتگی</h2>
+<div class="card overflow-x-auto mb-6"><table class="tbl"><thead><tr><th>زنگ</th>{% for d, n in days %}<th>{{ n }}</th>{% endfor %}</tr></thead><tbody>
+{% for p, cells in grid %}<tr><td>{{ p|fa }}</td>{% for c in cells %}<td>{% for x in c %}{{ x }}{% endfor %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<div class="grid md:grid-cols-2 gap-5">
+<section class="card"><h2 class="font-bold mb-2">برنامهٔ امتحانات</h2>{% for e in exams %}<div class="flex justify-between py-1 text-sm"><span>{{ e.title }} — {{ e.assignment.subject }}</span><span class="badge">{{ e.date|jdate }}</span></div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</section>
+<section class="card"><h2 class="font-bold mb-2">تقویم آموزشی</h2>{% for e in events %}<div class="flex justify-between py-1 text-sm"><span>{{ e.title }}</span><span class="badge">{{ e.date|jdate }}</span></div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</section></div>
+{% endblock %}

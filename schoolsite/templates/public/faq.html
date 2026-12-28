@@ -1,0 +1,6 @@
+{% extends 'public/base_public.html' %}
+{% block title %}پرسش‌های متداول — {{ SCHOOL.name }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">پرسش‌های متداول</h1>
+{% for f in items %}<details class="card mb-2"><summary class="cursor-pointer font-medium">{{ f.question }}</summary><p class="mt-2 leading-8 text-sm">{{ f.answer|linebreaksbr }}</p></details>{% empty %}<p>—</p>{% endfor %}
+{% endblock %}

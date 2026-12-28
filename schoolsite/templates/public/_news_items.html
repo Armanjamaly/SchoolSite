@@ -1,0 +1,9 @@
+{% load persian %}
+<div id="news-results">
+<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">{% for n in page %}<a href="{{ n.get_absolute_url }}" class="card block hover:shadow-md transition">
+  {% if n.image %}<img src="{{ n.image.url }}" alt="" loading="lazy" class="rounded-xl h-36 w-full object-cover mb-2">{% endif %}
+  <span class="badge">{{ n.get_category_display }}</span><h3 class="font-bold mt-1">{{ n.title }}</h3><p class="text-sm text-slate-500">{{ n.summary }}</p><p class="text-xs mt-1">{{ n.published_at|jdate }}</p></a>{% empty %}<p>خبری یافت نشد.</p>{% endfor %}</div>
+<div class="flex gap-2 mt-5 text-sm">{% if page.has_previous %}<a class="btn-ghost" href="?q={{ q }}&category={{ cat }}&page={{ page.previous_page_number }}">قبلی</a>{% endif %}
+<span class="p-2">صفحهٔ {{ page.number|fa }} از {{ page.paginator.num_pages|fa }}</span>
+{% if page.has_next %}<a class="btn-ghost" href="?q={{ q }}&category={{ cat }}&page={{ page.next_page_number }}">بعدی</a>{% endif %}</div>
+</div>

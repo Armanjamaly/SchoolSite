@@ -1,0 +1,8 @@
+{% extends 'public/base_public.html' %}
+{% block title %}تماس با ما — {{ SCHOOL.name }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">تماس با ما</h1>
+<div class="grid md:grid-cols-2 gap-6">
+<form method="post" class="card">{% csrf_token %}{% include 'components/form.html' %}<button class="btn">ارسال</button></form>
+<div class="card"><p>{{ SCHOOL.address }}</p><p class="mt-1">{{ SCHOOL.phone }} — {{ SCHOOL.email }}</p><iframe title="نقشه" src="{{ SCHOOL.map }}" class="w-full h-64 rounded-xl mt-3" loading="lazy"></iframe></div></div>
+{% endblock %}

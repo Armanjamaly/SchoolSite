@@ -1,0 +1,10 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+<h1 class="text-xl font-bold mb-3">لاگ ممیزی (نمرات و حضور و غیاب)</h1>
+<form method="get" class="flex gap-2 mb-3"><input name="q" value="{{ q }}" placeholder="جستجو…" class="rounded-xl border p-2 dark:bg-slate-800" aria-label="جستجو">
+<select name="model" class="rounded-xl border p-2 dark:bg-slate-800" aria-label="مدل"><option value="">همه</option><option value="Score" {% if model == 'Score' %}selected{% endif %}>نمرات</option><option value="Attendance" {% if model == 'Attendance' %}selected{% endif %}>حضور و غیاب</option></select><button class="btn">فیلتر</button></form>
+<div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>زمان</th><th>کاربر</th><th>عملیات</th><th>مورد</th><th>قبل</th><th>بعد</th></tr></thead><tbody>
+{% for l in page %}<tr><td>{{ l.created|jdt }}</td><td>{{ l.user.get_full_name|default:'—' }}</td><td>{{ l.action }}</td><td>{{ l.object_repr }}</td><td dir="ltr">{{ l.changes.old|default:'—' }}</td><td dir="ltr">{{ l.changes.new }}</td></tr>{% empty %}<tr><td colspan="6">—</td></tr>{% endfor %}</tbody></table></div>
+<div class="flex gap-2 mt-3">{% if page.has_previous %}<a class="btn-ghost" href="?q={{ q }}&model={{ model }}&page={{ page.previous_page_number }}">قبلی</a>{% endif %}{% if page.has_next %}<a class="btn-ghost" href="?q={{ q }}&model={{ model }}&page={{ page.next_page_number }}">بعدی</a>{% endif %}</div>
+{% endblock %}

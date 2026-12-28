@@ -1,0 +1,10 @@
+{% extends 'public/base_public.html' %}
+{% load persian %}
+{% block title %}{{ item.title }} — {{ SCHOOL.name }}{% endblock %}
+{% block desc %}{{ item.summary }}{% endblock %}
+{% block ogtitle %}{{ item.title }}{% endblock %}
+{% block content %}
+<article class="card max-w-3xl mx-auto"><span class="badge">{{ item.get_category_display }}</span><h1 class="text-2xl font-bold my-2">{{ item.title }}</h1>
+<p class="text-xs text-slate-500 mb-4">{{ item.published_at|jdate }}</p>
+{% if item.image %}<img src="{{ item.image.url }}" alt="" class="rounded-xl mb-4 w-full">{% endif %}<div class="leading-8">{{ item.body|linebreaks }}</div></article>
+{% endblock %}

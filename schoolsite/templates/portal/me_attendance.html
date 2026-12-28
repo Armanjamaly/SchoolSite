@@ -1,0 +1,13 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+{% include 'portal/_me_tabs.html' %}
+<div class="grid md:grid-cols-3 gap-5">
+<div class="card"><h2 class="font-bold mb-2">خلاصه</h2><canvas id="ch" height="200" aria-label="نمودار حضور و غیاب" role="img"></canvas></div>
+<div class="card md:col-span-2 overflow-x-auto"><table class="tbl"><thead><tr><th>تاریخ</th><th>زنگ</th><th>درس</th><th>وضعیت</th></tr></thead><tbody>
+{% for a in page %}<tr><td>{{ a.date|jdate }}</td><td>{{ a.period|fa }}</td><td>{{ a.assignment.subject }}</td><td>{{ a.get_status_display }}</td></tr>{% empty %}<tr><td colspan="4">—</td></tr>{% endfor %}</tbody></table>
+<div class="mt-3 flex gap-2 text-sm">{% if page.has_previous %}<a class="btn-ghost" href="?student={{ student.pk }}&page={{ page.previous_page_number }}">قبلی</a>{% endif %}{% if page.has_next %}<a class="btn-ghost" href="?student={{ student.pk }}&page={{ page.next_page_number }}">بعدی</a>{% endif %}</div></div></div>
+{{ chart|json_script:'chart-data' }}
+<script>const d=JSON.parse(document.getElementById('chart-data').textContent);new Chart(document.getElementById('ch'),{type:'doughnut',data:{labels:d.labels,datasets:[{data:d.data,backgroundColor:['#10b981','#ef4444','#f59e0b','#3b82f6']}]}});</script>
+{% endblock %}

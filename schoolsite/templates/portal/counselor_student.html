@@ -1,0 +1,12 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+<h1 class="text-xl font-bold mb-3">{{ s }}</h1>
+<div class="grid md:grid-cols-2 gap-5">
+<section class="card"><h2 class="font-bold mb-2">روند تحصیلی</h2>{% for t, a in trend %}<div class="flex justify-between text-sm py-1"><span>{{ t }}</span><strong>{% if a is not None %}{{ a|fa }}{% else %}—{% endif %}</strong></div>{% endfor %}
+<h2 class="font-bold mt-4 mb-2">حضور و غیاب</h2><p class="text-sm">حاضر {{ att.present|default:0|fa }} — غایب {{ att.absent|default:0|fa }} — تأخیر {{ att.late|default:0|fa }} — موجه {{ att.excused|default:0|fa }}</p>
+<p class="mt-3"><a class="text-brand-600 text-sm" href="{% url 'portal:me_report' %}?student={{ s.pk }}">مشاهدهٔ کارنامه</a></p></section>
+<form method="post" class="card">{% csrf_token %}<h2 class="font-bold mb-2">یادداشت جدید</h2>{% include 'components/form.html' %}<button class="btn">ثبت</button></form>
+<section class="card md:col-span-2"><h2 class="font-bold mb-2">یادداشت‌ها (فقط مشاور و مدیر؛ مگر اشتراک‌گذاری شود)</h2>
+{% for r in records %}<div class="py-2 border-b last:border-0 dark:border-slate-700 text-sm"><span class="badge">{{ r.get_kind_display }}</span> {% if r.is_shared %}<span class="badge bg-emerald-100 text-emerald-700">اشتراکی</span>{% endif %} <span class="text-xs text-slate-500">{{ r.created|jdt }} — {{ r.author.get_full_name }}</span><p>{{ r.text }}</p></div>{% empty %}<p class="text-sm text-slate-500">—</p>{% endfor %}</section></div>
+{% endblock %}

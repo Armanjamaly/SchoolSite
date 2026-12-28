@@ -1,0 +1,10 @@
+{% extends 'portal/base_portal.html' %}
+{% load persian %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">داشبورد معلم</h1>
+{% if pending_leaves %}<a href="{% url 'portal:leave_review' %}" class="block rounded-xl bg-amber-50 text-amber-800 p-3 mb-4 text-sm">{{ pending_leaves|fa }} درخواست مرخصی در انتظار بررسی است.</a>{% endif %}
+<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mb-6">{% for a in assignments %}<a href="{% url 'portal:class' a.pk %}" class="card hover:shadow-md transition"><h2 class="font-bold">{{ a.subject }}</h2><p class="text-sm text-slate-500">{{ a.classroom }}</p></a>{% empty %}<p>کلاسی به شما تخصیص داده نشده است.</p>{% endfor %}</div>
+<h2 class="font-bold mb-2">برنامهٔ هفتگی</h2>
+<div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>زنگ</th>{% for d, n in days %}<th>{{ n }}</th>{% endfor %}</tr></thead><tbody>
+{% for p, cells in grid %}<tr><td>{{ p|fa }}</td>{% for c in cells %}<td>{% for x in c %}{{ x }}{% endfor %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% endblock %}
